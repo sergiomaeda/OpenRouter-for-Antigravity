@@ -4,6 +4,16 @@
   "description": "Side-panel multi-model coding agent powered by OpenRouter for VS Code",
   "version": "0.1.0",
   "publisher": "model-relay",
+  "license": "MIT",
+  "keywords": [
+    "vscode",
+    "vscode-extension",
+    "openrouter",
+    "ai-assistant",
+    "ai-agent",
+    "mcp",
+    "side-panel"
+  ],
   "engines": {
     "vscode": "^1.85.0"
   },
