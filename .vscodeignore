@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+src/**
+tests/**
+scripts/**
+esbuild.js
+jest.config.js
+tsconfig*.json
+.gitignore
+.git/**
+coverage/**
+.model-relay/**

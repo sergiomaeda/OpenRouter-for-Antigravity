@@ -1,0 +1,136 @@
+{
+  "name": "model-relay",
+  "displayName": "Model Relay",
+  "description": "Side-panel multi-model coding agent powered by OpenRouter for VS Code",
+  "version": "0.1.0",
+  "publisher": "model-relay",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "modelRelayContainer",
+          "title": "Model Relay",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "modelRelayContainer": [
+        {
+          "type": "webview",
+          "id": "modelRelay.sidePanel",
+          "name": "Model Relay Agent",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "modelRelay.openPanel",
+        "title": "Model Relay: Open Side Panel"
+      },
+      {
+        "command": "modelRelay.setApiKey",
+        "title": "Model Relay: Set OpenRouter API Key"
+      },
+      {
+        "command": "modelRelay.clearApiKey",
+        "title": "Model Relay: Clear OpenRouter API Key"
+      },
+      {
+        "command": "modelRelay.exportHandoff",
+        "title": "Model Relay: Export Session Handoff"
+      }
+    ],
+    "configuration": {
+      "title": "Model Relay",
+      "properties": {
+        "modelRelay.enabledModels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "anthropic/claude-3.5-sonnet",
+            "openai/gpt-4o",
+            "google/gemini-2.5-flash-001",
+            "deepseek/deepseek-r1"
+          ],
+          "description": "List of OpenRouter model IDs available in the selector."
+        },
+        "modelRelay.defaultModel": {
+          "type": "string",
+          "default": "anthropic/claude-3.5-sonnet",
+          "description": "Default model ID for new sessions."
+        },
+        "modelRelay.permissionMode": {
+          "type": "string",
+          "enum": [
+            "consultation",
+            "review",
+            "supervised",
+            "custom"
+          ],
+          "default": "supervised",
+          "description": "Permission policy: Consultation (read only), Review (read auto, approval for write/terminal), Supervised (approval for write/terminal), Custom."
+        },
+        "modelRelay.maxStepsPerRun": {
+          "type": "integer",
+          "default": 30,
+          "description": "Maximum number of agent iteration steps allowed per execution."
+        },
+        "modelRelay.maxCommandsPerRun": {
+          "type": "integer",
+          "default": 10,
+          "description": "Maximum terminal commands allowed per execution."
+        },
+        "modelRelay.maxFilesEditedPerRun": {
+          "type": "integer",
+          "default": 20,
+          "description": "Maximum number of edited files allowed per execution."
+        },
+        "modelRelay.maxEstimatedTokens": {
+          "type": "integer",
+          "default": 32000,
+          "description": "Maximum estimated tokens allowed in context payload."
+        },
+        "modelRelay.enableLocalMcpServer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable local MCP server for handoffs."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "test": "jest --passWithNoTests",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.27.0",
+    "esbuild": "^0.20.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "zod": "^3.22.4"
+  }
+}
